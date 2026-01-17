@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/vehicle_model.dart';
@@ -9,8 +11,7 @@ class VehicleMasterController extends GetxController {
   final brands = <String>[].obs;
   final models = <VehicleModel>[].obs;
 
-final selectedModel = Rxn<VehicleModel>();
-
+  final selectedModel = Rxn<VehicleModel>();
 
   Future<void> fetchBrands() async {
     final data = await supabase
@@ -18,10 +19,8 @@ final selectedModel = Rxn<VehicleModel>();
         .select('brand')
         .eq('wheel_type', wheelType.value);
 
-    brands.value = data
-        .map<String>((e) => e['brand'].toString())
-        .toSet()
-        .toList();
+    brands.value =
+        data.map<String>((e) => e['brand'].toString()).toSet().toList();
   }
 
   Future<void> fetchModels(String brand) async {
@@ -30,8 +29,12 @@ final selectedModel = Rxn<VehicleModel>();
         .select()
         .eq('wheel_type', wheelType.value)
         .eq('brand', brand);
-
-    models.value =
-        data.map<VehicleModel>((e) => VehicleModel.fromJson(e)).toList();
+    print(data);
+    models.assignAll(
+      data
+          .where((e) => e != null)
+          .map<VehicleModel>((e) => VehicleModel.fromJson(e))
+          .toList(),
+    );
   }
 }

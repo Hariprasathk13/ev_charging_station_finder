@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+
 class VehicleModel {
   final String id;
   final String wheelType;
@@ -15,9 +17,27 @@ class VehicleModel {
     required this.battery,
   });
 
-  factory VehicleModel.fromJson(Map<String, dynamic> json) {
+  @override
+  String toString() {
+    return 'VehicleModel('
+        'id: $id, '
+        'wheelType: $wheelType, '
+        'brand: $brand, '
+        'model: $model, '
+        'connector: $connector, '
+        'battery: $battery'
+        ')';
+  }
+
+  factory VehicleModel.fromJson(Map<String, dynamic> data) {
+    var json;
+
+    // if (data['vehicle_models'])
+    json = data['vehicle_models'] ?? data;
+    // else
+    //   json = data;
     return VehicleModel(
-      id: json['id'],
+      id: data['id'],
       wheelType: json['wheel_type'],
       brand: json['brand'],
       model: json['model'],

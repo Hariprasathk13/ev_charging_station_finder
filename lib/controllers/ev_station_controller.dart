@@ -11,6 +11,7 @@ class NearbyStationController extends GetxController {
   bool _hasFetched = false;
 
   static const _apiKey = 'b0cc768c-83d1-463d-99b3-efc3542049f6';
+
   static const _baseUrl = 'https://api.openchargemap.io/v3/poi/';
 
   /// Fetch stations ONCE for user
@@ -19,11 +20,12 @@ class NearbyStationController extends GetxController {
     required double lng,
     required String? connector,
   }) async {
-    if (_hasFetched) return;
+    // if (_hasFetched) return;
 
     try {
       isLoading.value = true;
       error.value = '';
+      stations.clear(); // 👈 add this
 
       final url = Uri.parse(
         '$_baseUrl?output=json'
@@ -35,7 +37,7 @@ class NearbyStationController extends GetxController {
         '&maxresults=10'
         '&key=$_apiKey',
       );
-
+      await Future.delayed(Duration(seconds: 2));
       final response = await http.get(url);
 
       if (response.statusCode != 200) {
@@ -44,18 +46,19 @@ class NearbyStationController extends GetxController {
 
       final List data = jsonDecode(response.body);
 
-      final allStations = data.map((e) => ChargingStation.fromJson(e)).toList();
+      final allStations =
+          await data.map((e) => ChargingStation.fromJson(e)).toList();
 
-      if (connector != null)
-        // Client-side connector filter
-        stations.value = allStations.where((s) {
-          return s.connector.toLowerCase().contains(connector!.toLowerCase());
-        }).toList();
-      else
-        stations.value = allStations;
-      _hasFetched = true;
+      // if (connector != null) {
+      //   // Client-side connector filter
+      //   stations.value = await allStations.where((s) {
+      //     return s.connector.toLowerCase().contains(connector!.toLowerCase());
+      //   }).toList();
+      // } else
+      stations.value = allStations;
     } catch (e) {
       error.value = e.toString();
+      print(e);
       _hasFetched = false;
     } finally {
       isLoading.value = false;

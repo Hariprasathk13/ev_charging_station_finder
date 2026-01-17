@@ -1,7 +1,8 @@
+import 'package:ev_charging_station_finder/models/vehicle_model.dart';
 import 'package:flutter/material.dart';
 
 class VehicleCard extends StatelessWidget {
-  final Map<String, dynamic> vehicle;
+  final VehicleModel vehicle;
 
   const VehicleCard({super.key, required this.vehicle});
 
@@ -11,17 +12,15 @@ class VehicleCard extends StatelessWidget {
       margin: const EdgeInsets.all(8),
       child: ListTile(
         leading: Icon(
-          vehicle['wheel_type'] == '4W'
-              ? Icons.directions_car
-              : Icons.two_wheeler,
+          vehicle.wheelType == '4W' ? Icons.directions_car : Icons.two_wheeler,
           color: Colors.green,
         ),
         title: Text(
-          '${vehicle['brand']} ${vehicle['model']}',
+          '${vehicle.brand} ${vehicle.model}',
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         subtitle: Text(
-          'Connector: ${vehicle['connector_type']}',
+          'Connector: ${vehicle.connector}',
         ),
       ),
     );

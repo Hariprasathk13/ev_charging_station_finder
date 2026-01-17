@@ -27,10 +27,17 @@ class EVMapView extends StatelessWidget {
           initialZoom: 12,
         ),
         children: [
-          TileLayer(
-            urlTemplate: 'https://server.arcgisonline.com/ArcGIS/rest/services/'
-                'World_Imagery/MapServer/tile/{z}/{y}/{x}',
-            userAgentPackageName: 'com.example.evfinder',
+          ColorFiltered(
+            colorFilter: const ColorFilter.mode(
+              Color(0x22020617),
+              BlendMode.darken,
+            ),
+            child: TileLayer(
+              urlTemplate:
+                  'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+              subdomains: const ['a', 'b', 'c', 'd'],
+              userAgentPackageName: 'com.example.evfinder',
+            ),
           ),
           MarkerLayer(
             markers: [
